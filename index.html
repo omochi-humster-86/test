@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>アニマル総理 2026〜2040</title>
+  <title>アニマル総理 2026〜2036</title>
   <style>
     :root {
       --bg: #fdfaf2;
       --bg-dot: #ebe2cc;
+      --bg-white: #ffffff;
       --surface: #ffffff;
       --surface-soft: #fffbe8;
       --surface-alt: #f7f1e1;
       --border: #e9dec5;
       --border-yellow: #f6d55c;
-      --text: #4a3b2c;
-      --text-sub: #7a6855;
+      --text: #5b4a3c;
+      --text-sub: #333333;
       --accent-yellow: #f59e0b;
       --accent-yellow-bg: #fef3c7;
       --accent-blue-bg: #e0f2fe;
@@ -25,6 +26,8 @@
       --accent-red-soft: #fff1f2;
       --accent-red-text: #b91c1c;
       --accent-red-strong: #dc2626;
+      --accent-grey: #dddddd;
+      --accent-grey-soft: #f6f6f6;
       --shadow: 0 4px 14px rgba(74, 59, 44, 0.06);
       --radius: 16px;
       --radius-sm: 10px;
@@ -98,6 +101,15 @@
       font-weight: 700;
       padding-left: 100%;
       animation: ticker-scroll 18s linear infinite;
+    }
+
+    .breaking-news-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      vertical-align: middle;
+      margin-right: 4px;
     }
 
     @keyframes ticker-scroll {
@@ -205,7 +217,7 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 16px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -229,12 +241,11 @@
 
     .header-icon,
     .header-icon-fallback {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border-radius: 8px;
       object-fit: contain;
       background: var(--surface-soft);
-      border: 1.5px solid var(--border-yellow);
       flex-shrink: 0;
       image-rendering: pixelated;
       align-items: center;
@@ -260,12 +271,21 @@
     }
 
     .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12.5px;
       font-weight: 700;
       padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid transparent;
       transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .action-btn-icon {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
     }
 
     .action-btn:hover:not(:disabled) {
@@ -327,7 +347,6 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 4px 0;
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
@@ -344,17 +363,9 @@
 
     .toggle-arrow {
       display: inline-block;
-      transition: transform 0.2s ease;
-      font-size: 14px;
+      width: 28px;
+      height: 28px;
       margin-left: 4px;
-    }
-
-    .status-col.collapsed .toggle-arrow {
-      transform: rotate(0deg);
-    }
-
-    .status-col:not(.collapsed) .toggle-arrow {
-      transform: rotate(180deg);
     }
 
     /* Space situation & resource badges */
@@ -363,6 +374,7 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 10px;
+      padding-top: 10px;
     }
 
     .mini-pill {
@@ -384,6 +396,22 @@
     .mini-pill.resource-warn { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
     .mini-pill.resource-crit { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 
+    #resource-pill {
+      position: relative;
+      padding-left: 29px;
+    }
+
+    #resource-pill::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      background: url("images/ice.png") center / contain no-repeat;
+    }
+
     /* Stat cards */
     .stats-grid {
       display: grid;
@@ -393,8 +421,8 @@
     }
 
     .stat-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--accent-grey);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
       transition: border-color 0.2s ease, background 0.2s ease;
@@ -442,7 +470,19 @@
       transition: width 0.25s ease;
     }
 
-    .stat-card.danger .bar-fill {
+    #bar-approval { background: #f59e0b; }
+    #bar-debt { background: #ef4444; }
+    #bar-fx { background: #8b5cf6; }
+    #bar-coalition { background: #32c500; }
+    #bar-demo { background: #f9c916; }
+    #bar-defense { background: #0ea5e9; }
+
+    #card-approval.danger #bar-approval,
+    #card-debt.danger #bar-debt,
+    #card-fx.danger #bar-fx,
+    #card-coalition.danger #bar-coalition,
+    #card-demo.danger #bar-demo,
+    #card-defense.danger #bar-defense {
       background: var(--accent-red-strong);
     }
 
@@ -482,8 +522,7 @@
 
     /* Extra status info */
     .meta-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      background: var(--accent-grey-soft);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
       font-size: 11.5px;
@@ -499,8 +538,8 @@
     }
 
     .pledge-box {
-      background: #fffbe8;
-      border: 1.5px solid var(--border-yellow);
+      background: #fff5f5;
+      border: 1.5px solid var(--accent-red-strong);
       border-radius: var(--radius-sm);
       padding: 9px 11px;
       font-size: 12px;
@@ -513,6 +552,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      color: var(--accent-red-strong);
     }
 
     .pledge-badge {
@@ -591,12 +631,22 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
     .prompt-title {
+      display: flex;
+      align-items: center;
+      gap: 4px;
       font-size: 17px;
       font-weight: 700;
+    }
+
+    .prompt-title-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex: 0 0 32px;
     }
 
     .prompt-sub {
@@ -611,10 +661,8 @@
     .news-desc {
       font-size: 13.5px;
       color: var(--text);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 4px 12px;
       margin-bottom: 12px;
     }
 
@@ -852,6 +900,14 @@
       gap: 8px;
     }
 
+    .glossary-category {
+      margin: 4px 0 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
     .glossary-item {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -979,8 +1035,8 @@
 
       .header-icon,
       .header-icon-fallback {
-        width: 28px;
-        height: 28px;
+        width: 40px;
+        height: 40px;
         font-size: 16px;
       }
 
@@ -1015,6 +1071,36 @@
         bottom: 10px;
         width: auto;
       }
+
+      #btn-glossary {
+        position: fixed;
+        right: 0;
+        top: 7%;
+        z-index: 90;
+        border-radius: 10px 0 0 10px;
+        background: rgba(109, 165, 128, 0.8);
+        color: #fff;
+        border: none;
+        padding: 12px 10px 12px 12px;
+        box-shadow: -2px 3px 10px rgba(74, 59, 44, 0.2);
+        gap: 0;
+      }
+
+      #btn-glossary .action-btn-label {
+        display: none;
+      }
+
+      #btn-glossary .action-btn-icon {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        /* 白色のアイコンを使う場合、このfilterは不要です。 */
+        filter: brightness(0) invert(1);
+      }
+
+      #btn-glossary:active {
+        transform: translateX(-2px);
+      }
     }
   </style>
 </head>
@@ -1031,16 +1117,15 @@
   <!-- Title screen -->
   <section id="title-screen" class="screen">
     <div class="title-card">
-      <div class="title-badge">政治シミュレーション 2026〜2040</div>
-      <h1>アニマル総理 2026〜2040</h1>
+      <div class="title-badge">政治シミュレーション 2026〜2036</div>
+      <h1>アニマル総理 2026〜2036</h1>
       <p class="title-lead">
-        人間が地球を去り、動物たちが繁栄した星。<br />
-        あなたはシバ国の総理大臣として、経済・財政・外交・防衛のかじ取りを行います。
+        地球から人類が去ったはるか先の未来。</br>動物たちが国家を築き、国際社会を形成していました。</br>アニマ西暦2026年、あなたはシバ国の第105代目の総理大臣となり、政権のかじ取りを行いましょう。
       </p>
       <div class="title-points">
-        <div>・1期＝3ヶ月（年4期）。2040年末まで政権を維持しましょう。</div>
-        <div>・支持率（若年／高齢／経済界の3層平均）が 0%、国債残高が 1,500兆円、デモ警戒度が 100% になると退陣・ゲームオーバーです。</div>
-        <div>・ペンギン国（エネルギーアイス）、ネコ国（特殊マタタビ鉱石）、トリ合衆国、オオカミ国、火星ヒューマノイドとの関係にも注意が必要です。</div>
+        <div>・2036年末まで政権を維持しましょう。</div>
+        <div>・支持率が0%になったり、国債残高やデモ警戒度が一定の数字になると退陣・ゲームオーバーです。</div>
+        <div>・他国との関係や強硬的な隣星勢力にも注意が必要です。</div>
         <div>・教育や少子化対策など、1〜2期遅れて効いてくる政策もあります。</div>
       </div>
       <button id="start-btn" class="btn-primary" type="button">政権発足（スタート）</button>
@@ -1051,14 +1136,23 @@
   <section id="game-screen" class="screen hidden">
     <header class="game-header">
       <div class="header-left">
-        <img src="pixel-art-32x32-animated.gif" alt="柴犬総理アイコン" class="header-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" /><span class="header-icon-fallback" style="display:none;" aria-hidden="true">🐕</span>
+        <img src="images/shibasori.gif" alt="柴犬総理アイコン" class="header-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" /><span class="header-icon-fallback" style="display:none;" aria-hidden="true">🐕</span>
         <span class="header-title">アニマル総理</span>
         <span id="period-display" class="period-pill">2026年 第1期（1〜3月）</span>
       </div>
       <div class="header-actions">
-        <button id="btn-speech" class="action-btn btn-speech" type="button">首相の発言（1期1回）</button>
-        <button id="btn-threat" class="action-btn btn-threat" type="button">いかく／かみつく（1期1回）</button>
-        <button id="btn-glossary" class="action-btn btn-glossary" type="button">用語辞典</button>
+        <button id="btn-speech" class="action-btn btn-speech" type="button">
+          <img class="action-btn-icon" src="images/icon/talk.svg" alt="" aria-hidden="true" />
+          <span class="action-btn-label">首相の発言（1期1回）</span>
+        </button>
+        <button id="btn-threat" class="action-btn btn-threat" type="button">
+          <img class="action-btn-icon" src="images/icon/bite.svg" alt="" aria-hidden="true" />
+          <span class="action-btn-label">いかく／かみつく（1期1回）</span>
+        </button>
+        <button id="btn-glossary" class="action-btn btn-glossary" type="button">
+          <img class="action-btn-icon" src="images/icon/book.svg" alt="" aria-hidden="true" />
+          <span class="action-btn-label">用語辞典</span>
+        </button>
       </div>
     </header>
 
@@ -1074,14 +1168,14 @@
             <span id="summary-approval">支持52%</span>
             <span id="summary-debt">国債1100兆</span>
             <span id="summary-defense">防衛35</span>
-            <span class="toggle-arrow">▾</span>
+            <img class="toggle-arrow" src="images/icon/arrow_circle_down.svg" alt="" aria-hidden="true" />
           </span>
         </button>
 
         <div class="status-body">
           <div class="situation-bar">
             <span id="space-situation-pill" class="mini-pill calm">宇宙情勢：平穏</span>
-            <span id="resource-pill" class="mini-pill resource">エネルギーアイス：安定</span>
+            <span id="resource-pill" class="mini-pill resource">メタン氷河：安定</span>
           </div>
 
           <div class="stats-grid">
@@ -1195,8 +1289,10 @@
       <main class="content-col">
         <section id="decision-panel" class="panel card-fade">
           <div class="prompt-header">
-            <h2 id="prompt-title" class="prompt-title">今期の政策を選んでください</h2>
-            <span id="prompt-sub" class="prompt-sub">選択すると次の期へ進みます</span>
+            <h2 id="prompt-title" class="prompt-title">
+              <img class="prompt-title-icon" alt="" hidden />
+              <span class="prompt-title-text">今期の政策を選んでください</span>
+            </h2>
           </div>
           <div id="news-desc" class="news-desc hidden"></div>
           <div id="choices-container" class="choices-grid"></div>
@@ -1246,11 +1342,31 @@
 
   <script>
     const START_YEAR = 2026;
-    const END_YEAR = 2040;
+    const END_YEAR = 2036;
     const DEBT_MIN_SCALE = 1000;
     const DEBT_DANGER = 1300;
     const DEBT_LIMIT = 1500;
     const MAX_NORMAL_APPROVAL_GAIN = 5;
+    const POLICY_PROMPT_TITLE = '今期の政策を選んでください';
+    const NEWS_EVENTS_PER_PERIOD = 3;
+    const PROMPT_TITLE_IMAGES = {
+      // タイトルごとに画像パスを設定します。未設定または空欄の場合は非表示です。
+      'ペンギン国のメタン氷河供給網に懸念': 'images/penguin.png',
+      'エネルギー燃料・資源価格の国際高騰': 'images/penguin.png',
+      'トリ合衆国による近隣国への軍事介入・拘束作戦': 'images/washi.png',
+      'トリ合衆国による関税引き上げ': 'images/washi.png',
+      'ハム国との半導体・通信協力の打診': 'images/hamukoku.png',
+      '大国間での停戦交渉の決裂と紛争の長期化': 'images/ookami.png',
+      '同盟国の駐留軍縮小・防衛費の大幅増額要求': 'images/washi.png',
+      'ネコ国・特殊マタタビ鉱石の輸出規制観測': 'images/neko.png',
+      'シバ火星首脳会談': 'images/kasei-human.png',
+      '世界的な異常気象による食料・エネルギー危機': 'images/icon/wheat.svg',
+      '防衛費の見直しと他分野への財源配分': 'images/icon/shield_with_house.svg',
+      '国際的な利上げと為替の乱高下': 'images/icon/trending_down.svg',
+      '少子高齢化の加速と社会保障費の膨張': 'images/icon/savings.svg',
+      '偽情報・SNS工作の拡散疑惑': 'images/icon/mobile_speaker.svg',
+      '「AIバブル」の崩壊と世界的な株安': 'images/icon/threat_intelligence.svg',
+    };
 
     const GLOSSARY_TERMS = [
       { term: 'プライマリーバランス', def: '借金（国債）に頼らずに、税収などの収入でその年の政策経費をまかなえているかのバランス。' },
@@ -1259,12 +1375,20 @@
       { term: '連立政権', def: '複数の政党が協力して政権を運営すること。安定度が下がると法案が通りにくくなります。' },
       { term: '抑止力', def: '「攻撃すると大きな損害を受ける」と相手に思わせ、武力行使を思いとどまらせる力。' },
       { term: '経済安全保障', def: '資源や重要技術などを特定国に依存しすぎず、危機時にも社会や経済を守れるようにすること。' },
-      { term: 'エネルギーアイス', def: 'ペンギン国から輸入される主要な次世代エネルギー資源。供給が滞ると電気代や物価に影響します。' },
+      { term: 'メタン氷河', def: 'ペンギン国から輸入される主要な次世代エネルギー資源。供給が滞ると電気代や物価に影響します。' },
       { term: '特殊マタタビ鉱石', def: 'ネコ国が産出する先端技術向けの希少鉱石。精密機器や防衛装備の製造に欠かせません。' },
       { term: 'サプライチェーン', def: '原材料の調達から製造、流通、販売までの一連の供給網。途切れると製品不足が起きます。' },
       { term: '固定費（財政の硬直性）', def: '社会保障費や国債の利払い費など、毎期自動的に発生して減らしにくい支出のこと。' },
       { term: '存立危機事態', def: '密接な関係にある他国への攻撃などによって、自国の存立が脅かされる明白な危険がある事態。' },
-      { term: 'シーレーン', def: '貿易や資源輸送に使われる重要な海上交通路。ハム国周辺のシーレーンがふさがると、エネルギーアイスや物資の輸入に大きな影響が出ます。' }
+      { term: 'シーレーン', def: '貿易や資源輸送に使われる重要な海上交通路。ハム国周辺のシーレーンがふさがると、メタン氷河や物資の輸入に大きな影響が出ます。' }
+    ];
+
+    const GAME_GLOSSARY_TERMS = [
+      { term: 'ハム国', def: 'シバ国隣国の小国。国家承認は少ないが半導体・通信技術を持ち、周辺のシーレーン（海上交通路）を含め経済と安全保障の要所となっている。' },
+      { term: 'オオカミ国', def: '過去に火星からの侵攻を受け、現在も紛争が長期化している国家。' },
+      { term: 'トリ合衆国', def: 'シバ国の同盟国である大国。関税や軍事介入、防衛費増額の要求など、その動向が政権運営に大きく影響する。' },
+      { term: 'メタン氷河', def: 'この地球では石油がほとんど産出されず、メタンを含んだ氷河が重要なエネルギー資源となっている。価格の急騰がシバ国の経済や物価に影響を与える。' },
+      { term: '火星ヒューマノイド', def: '火星から人類が消えた後に残った文明から発生した、独裁的なAI国家。地球の国際社会およびシバ国の外交・安全保障における最大の懸念相手。' }
     ];
 
     let state = null;
@@ -1322,10 +1446,12 @@
         resourceStatus: '安定',
         spaceStatus: '平穏',
         lastEventTitle: null,
+        periodEventTitles: [],
         fxHighStreak: 0,
         history: [{ approval: 52, debt: 1100, defense: 35 }],
         logs: [],
         currentEvent: null,
+        periodEventCount: 0,
         pendingBlockadeDecision: false,
         ended: false
       };
@@ -1398,7 +1524,19 @@
     function showBreakingNews(message) {
       const bar = document.getElementById('breaking-news-bar');
       const txt = document.getElementById('breaking-news-text');
-      txt.textContent = message;
+      const target = '火星ヒューマノイド';
+      const targetIndex = message.indexOf(target);
+      txt.replaceChildren();
+      if (targetIndex === -1) {
+        txt.textContent = message;
+      } else {
+        txt.append(document.createTextNode(message.slice(0, targetIndex)));
+        const icon = document.createElement('img');
+        icon.className = 'breaking-news-icon';
+        icon.src = 'images/kasei-human.png';
+        icon.alt = '火星ヒューマノイド';
+        txt.append(icon, document.createTextNode(message.slice(targetIndex)));
+      }
       txt.style.animation = 'none';
       void txt.offsetWidth;
       txt.style.animation = 'ticker-scroll 18s linear infinite';
@@ -1511,7 +1649,7 @@
       {
         tag: '次世代エネ',
         title: '次世代エネルギー投資',
-        desc: 'ペンギン国のエネルギーアイス依存を下げる国内設備を整備します（1期後発現）。',
+        desc: 'ペンギン国のメタン氷河依存を下げる国内設備を整備します（1期後発現）。',
         impact: '依存低減・1期後',
         warn: '初期投資による国債増',
         lag: 1,
@@ -1567,8 +1705,8 @@
         ]
       },
       {
-        title: 'ペンギン国のエネルギーアイス供給網に懸念',
-        desc: '国際航路の混雑により、エネルギーアイスの安定調達に黄色信号が灯っています。',
+        title: 'ペンギン国のメタン氷河供給網に懸念',
+        desc: '国際航路の混雑により、メタン氷河の安定調達に黄色信号が灯っています。',
         choices: [
           { tag: '過去対策活用', title: '国内の次世代エネルギー設備をフル稼働させる', desc: '以前の投資が実を結び、大きな負担なく危機を乗り切れます。', impact: '為替↑ 支持↑', warn: '※次世代エネ投資が必要', requiresFlag: 'energyIceIndependent', effects: { approval: 3, fx: -4, resourceStatus: '安定', demoRisk: -3 } },
           { tag: '迂回ルート', title: '費用を補助して迂回ルートでの輸入を支援', desc: '供給は維持できますが、財政負担が増します。', impact: '支持変化なし 財政↓', warn: '国債増', effects: { approval: 0, debt: 10, resourceStatus: 'やや逼迫' } },
@@ -1604,8 +1742,8 @@
         ]
       },
       {
-        title: '地球外エネルギー・資源価格の国際高騰',
-        desc: 'ペンギン国のエネルギーアイス採掘コストが世界的に上昇し、電気代や物流費が値上がりしています。',
+        title: 'エネルギー燃料・資源価格の国際高騰',
+        desc: 'ペンギン国のメタン氷河採掘コストが世界的に上昇し、電気代や物流費が値上がりしています。',
         choices: [
           { tag: '過去対策活用', title: '国内の次世代エネルギー設備で影響を吸収する', desc: '以前の投資が実を結び、ほぼ負担なく高騰を乗り切れます。', impact: '為替↑ 安定', warn: '※次世代エネ投資が必要', requiresFlag: 'energyIceIndependent', effects: { approval: 4, fx: -4, resourceStatus: '安定', demoRisk: -2 } },
           { tag: '補助金投入', title: '大規模な補助金で家計・企業の負担を抑える', desc: '支持率とデモ警戒度は守れますが、国債が大きく増えます。', impact: '支持↑ 国債↓↓', warn: '財政負担が急増', effects: { layers: { youth: 4, senior: 4, business: 3 }, debt: 18, demoRisk: -4 } },
@@ -1623,7 +1761,7 @@
       },
       {
         title: '偽情報・SNS工作の拡散疑惑',
-        desc: '重要な審議のタイミングで、火星ヒューマノイド側から流されたとみられる不自然な世論操作が国内SNSで確認されました。',
+        desc: '与野党から情報戦に対するシバ国の脆さを指摘する声が上がっており、政府としてどう対応するか判断を迫られています。',
         choices: [
           { tag: 'サイバー防衛', title: 'ファクトチェック体制とサイバー防衛を強化する', desc: '情報戦への耐性と防衛力を高めますが、予算が必要です。', impact: '防衛↑ 国債↓', warn: '国債残高の増加', effects: { defense: 5, debt: 10, layers: { youth: 1, senior: 1, business: 2 } } },
           { tag: 'SNS規制', title: 'SNSプラットフォームへの強い規制を導入する', desc: '工作には強くなりますが、「言論統制」との反発を招きます。', impact: '防衛↑ 支持↓ デモ↑', warn: '若年層中心に強い反発', effects: { defense: 4, layers: { youth: -6, senior: 1, business: -2 }, demoRisk: 6 } },
@@ -1687,13 +1825,33 @@
     ];
 
     function getRandomEvent() {
-      const candidates = NEWS_EVENTS.filter(ev => ev.title !== state.lastEventTitle);
+      const candidates = NEWS_EVENTS.filter(ev =>
+        ev.title !== state.lastEventTitle &&
+        !state.periodEventTitles.includes(ev.title) &&
+        !(state.hamuBlockaded && ev.title === 'ハム国との半導体・通信協力の打診')
+      );
       const chosen = candidates[randInt(0, candidates.length - 1)];
       state.lastEventTitle = chosen.title;
+      state.periodEventTitles.push(chosen.title);
       return chosen;
     }
 
     function renderTurn() {
+      updateSpaceSituationLabel();
+      renderStatus();
+      renderLogs();
+
+      state.currentEvent = null;
+      state.periodEventCount = 0;
+      state.periodEventTitles = [];
+      if (state.quarter === 1) {
+        renderPolicies();
+      } else {
+        renderPeriodEvent();
+      }
+    }
+
+    function renderPeriodEvent() {
       updateSpaceSituationLabel();
       renderStatus();
       renderLogs();
@@ -1703,13 +1861,30 @@
         return;
       }
 
-      if (Math.random() < 2 / 3) {
-        const ev = getRandomEvent();
-        state.currentEvent = ev;
-        renderEvent(ev);
+      const ev = getRandomEvent();
+      state.currentEvent = ev;
+      renderEvent(ev);
+    }
+
+    function finishPeriodEvent() {
+      state.periodEventCount += 1;
+      if (state.periodEventCount >= NEWS_EVENTS_PER_PERIOD) {
+        advancePeriod();
       } else {
-        state.currentEvent = null;
-        renderPolicies();
+        renderPeriodEvent();
+      }
+    }
+
+    function setPromptTitle(title) {
+      const promptTitle = document.getElementById('prompt-title');
+      promptTitle.querySelector('.prompt-title-text').textContent = title;
+      const icon = promptTitle.querySelector('.prompt-title-icon');
+      const imagePath = title === POLICY_PROMPT_TITLE ? '' : PROMPT_TITLE_IMAGES[title] || '';
+      icon.hidden = !imagePath;
+      if (imagePath) {
+        icon.src = imagePath;
+      } else {
+        icon.removeAttribute('src');
       }
     }
 
@@ -1719,8 +1894,7 @@
       void panel.offsetWidth;
       panel.classList.add('card-fade');
 
-      document.getElementById('prompt-title').textContent = '今期の政策を選んでください';
-      document.getElementById('prompt-sub').textContent = '各指標と今年の公約を確認しながら、次の決断をお願いします。';
+      setPromptTitle(POLICY_PROMPT_TITLE);
       const newsDesc = document.getElementById('news-desc');
       newsDesc.classList.add('hidden');
       newsDesc.classList.remove('blockade-alert');
@@ -1754,8 +1928,7 @@
       void panel.offsetWidth;
       panel.classList.add('card-fade');
 
-      document.getElementById('prompt-title').textContent = `【ニュース】${ev.title}`;
-      document.getElementById('prompt-sub').textContent = '対応を1つ選んでください';
+      setPromptTitle(ev.title);
       const newsDesc = document.getElementById('news-desc');
       newsDesc.textContent = ev.desc;
       newsDesc.classList.remove('hidden', 'blockade-alert');
@@ -1798,8 +1971,7 @@
       void panel.offsetWidth;
       panel.classList.add('card-fade');
 
-      document.getElementById('prompt-title').textContent = '【緊急事態】ハム国海上封鎖';
-      document.getElementById('prompt-sub').textContent = '重大な危機です。対応を決断してください';
+      setPromptTitle('【緊急事態】ハム国海上封鎖');
       const newsDesc = document.getElementById('news-desc');
       newsDesc.textContent = '火星ヒューマノイドがハム国周辺を海上封鎖。シーレーンが通行不能となり、ハム国内のインフラと通信（ネット）が遮断され、内部で何が起きているか把握できない状態になっています。';
       newsDesc.classList.remove('hidden');
@@ -1811,7 +1983,7 @@
           title: 'A. 同盟国と連携し、大規模な経済制裁と外交包囲網を主導する',
           desc: '直接的な武力衝突を避けつつ国際社会と連携して圧力を強めます。',
           impact: '為替+18 / 国債+15 / デモ+12 / 支持+3',
-          warn: 'エネルギーアイス供給逼迫・長期の経済負担',
+          warn: 'メタン氷河供給逼迫・長期の経済負担',
           effects: { fx: 18, debt: 15, demoRisk: 12, approval: 3, resourceStatus: '供給逼迫' }
         },
         {
@@ -1854,7 +2026,7 @@
           state.pendingBlockadeDecision = false;
           addLog(`【ハム国海上封鎖への対応】「${opt.title}」を選択しました。以降、供給逼迫と経済負担が続きます。`, 'bad');
           showPopup('ハム国海上封鎖・対応決定', 'シーレーン寸断の影響が今後の経済・財政に重くのしかかります。', 'bad');
-          advancePeriod();
+          renderPeriodEvent();
         });
         container.appendChild(btn);
       });
@@ -1889,7 +2061,7 @@
         showPopup('外交上の進展', 'ホットライン設置に合意し、6期の間は軍事訓練が抑止されます。', 'good');
       }
       addLog(msg, type);
-      advancePeriod();
+      finishPeriodEvent();
     }
 
     function choosePolicy(policy) {
@@ -1920,20 +2092,20 @@
       }
 
       addLog(`政策「${policy.title}」を実行${note}`, '');
-      advancePeriod();
+      renderPeriodEvent();
     }
 
     function openFrogPartyModal(policy) {
-      document.getElementById('modal-title').textContent = 'カエル党（野党）からの修正要求';
+      document.getElementById('modal-title').textContent = '青シバ党（野党）からの修正要求';
       const body = document.getElementById('modal-body');
       body.innerHTML = `
         <p class="modal-desc">
-          「${policy.title}」の採決にあたり、カエル党が修正案の受け入れを条件に協力を打診してきました。
+          「${policy.title}」の採決にあたり、青シバ党が修正案の受け入れを条件に協力を打診してきました。
         </p>
         <div class="choices-grid single-col">
           <button id="frog-accept" type="button" class="choice-card">
             <div class="choice-top"><span class="choice-tag">合意形成</span><span class="choice-impact">効果穏やか・支持維持</span></div>
-            <div class="choice-title">カエル党の修正案を受け入れる</div>
+            <div class="choice-title">青シバ党の修正案を受け入れる</div>
             <div class="choice-desc">政策の効果はやや弱まりますが、支持率と連立安定度を維持します。</div>
           </button>
           <button id="frog-force" type="button" class="choice-card danger-card">
@@ -1948,7 +2120,7 @@
       document.getElementById('frog-accept').addEventListener('click', () => {
         closeModal();
         state.coalition = clamp(state.coalition + 2, 0, 100);
-        executePolicy(policy, 0.7, 1, '（カエル党の修正案を受け入れ）');
+        executePolicy(policy, 0.7, 1, '（青シバ党の修正案を受け入れ）');
       });
       document.getElementById('frog-force').addEventListener('click', () => {
         closeModal();
@@ -1963,7 +2135,7 @@
       const cap = choice.capPositive !== false;
       applyEffects(choice.effects, cap);
       addLog(`「${ev.title}」で「${choice.title}」を選択`, '');
-      advancePeriod();
+      finishPeriodEvent();
     }
 
     function triggerRandomEvents() {
@@ -1973,8 +2145,8 @@
         state.fx = clamp(state.fx + 3, 80, 260);
         if (state.resourceStatus === '安定') state.resourceStatus = 'やや逼迫';
         showBreakingNews('【緊急速報】火星ヒューマノイドがハム国周辺で軍事演習を実施。シーレーンの緊張が高まっています。');
-        showPopup('ハム国周辺での軍事演習', '火星ヒューマノイドによる演習を確認。為替が悪化し、エネルギーアイスの状況が「やや逼迫」しました。', 'bad');
-        addLog('火星ヒューマノイドがハム国周辺で軍事演習を実施。（為替+3 / エネルギーアイス：やや逼迫）', 'bad');
+        showPopup('ハム国周辺での軍事演習', '火星ヒューマノイドによる演習を確認。為替が悪化し、メタン氷河の状況が「やや逼迫」しました。', 'bad');
+        addLog('火星ヒューマノイドがハム国周辺で軍事演習を実施。（為替+3 / メタン氷河：やや逼迫）', 'bad');
       }
 
       if (Math.random() < 0.25) {
@@ -2001,6 +2173,32 @@
       if (state.demoRisk >= 55 && Math.random() < 0.25) {
         showBreakingNews('【緊急速報】各地で大規模なデモが発生しています。政権への不満が高まっています。');
         addLog('大規模なデモが発生しました。', 'bad');
+      }
+
+      if (
+        state.defense >= 75 &&
+        !state.hamuBlockaded &&
+        state.alienDrillCooldown <= 0 &&
+        Math.random() < 0.30
+      ) {
+        applyEffects({ fx: 7, demoRisk: 7, approval: -4, coalition: -4, hamuRiskBonus: 0.015 });
+        if (state.resourceStatus === '安定') state.resourceStatus = 'やや逼迫';
+        state.hamuDrillCount += 1;
+        showBreakingNews('【緊急速報】火星ヒューマノイドがシバ国の軍拡に反発し、周辺空域・海域で威嚇行動を行いました。');
+        showPopup(
+          '【重大警告】火星ヒューマノイドによる威嚇',
+          '火星ヒューマノイド側が「シバ国の防衛力増強は地域の均衡を崩す」と強く反発し、軍艦や機体を接近させる威嚇行動が確認されました。',
+          'bad'
+        );
+        addLog('【重大警告】火星ヒューマノイドによる威嚇が発生しました。（為替+7円 / 支持率-4% / 連立-4%）', 'bad');
+      } else if (state.defense >= 65 && Math.random() < 0.12) {
+        applyEffects({ demoRisk: 15, layers: { youth: -3, senior: -3, business: 0 } });
+        showPopup(
+          '【国内抗議】防衛費の増加に対する反発',
+          '急速な防衛力の強化と防衛費の膨張に対し、国内で「福祉や暮らしを圧迫している」との抗議活動が広がっています。',
+          'bad'
+        );
+        addLog('【国内抗議】防衛費の増加に対する反発が広がっています。（デモ警戒度+15% / 支持率低下）', 'bad');
       }
     }
 
@@ -2097,9 +2295,9 @@
 
       if (state.year > END_YEAR) {
         if (!state.hamuBlockaded) {
-          endGame('true-clear', '【真のクリア】平和を守り抜いた歴史的長期政権', '2040年まで一度も「ハム国海上封鎖・侵攻」を許すことなく、外交と抑止力、経済のかじ取りを両立させました。国民の暮らしと地域の平和を守り抜いた歴史的政権として記録されました。');
+          endGame('true-clear', '【真のクリア】平和を守り抜いた歴史的長期政権', '2036年まで一度も「ハム国海上封鎖・侵攻」を許すことなく、外交と抑止力、経済のかじ取りを両立させました。国民の暮らしと地域の平和を守り抜いた歴史的政権として記録されました。');
         } else {
-          endGame('normal-clear', '苦境の完走エンディング（2040年到達）', 'ハム国海上封鎖という重大な危機を経験しながらも、2040年末まで政権を維持し続けました。次代へ重い課題を残しつつも、危機対応に奔走した時代となりました。');
+          endGame('normal-clear', '苦境の完走エンディング（2036年到達）', 'ハム国海上封鎖という重大な危機を経験しながらも、2036年末まで政権を維持し続けました。次代へ重い課題を残しつつも、危機対応に奔走した時代となりました。');
         }
         return;
       }
@@ -2192,7 +2390,7 @@
       );
 
       const rp = document.getElementById('resource-pill');
-      rp.textContent = `エネルギーアイス：${state.resourceStatus}`;
+      rp.textContent = `メタン氷河：${state.resourceStatus}`;
       rp.className = 'mini-pill ' + (
         state.resourceStatus === '供給逼迫' ? 'resource-crit' :
         state.resourceStatus === 'やや逼迫' ? 'resource-warn' : 'resource'
@@ -2258,11 +2456,13 @@
 
       const speechBtn = document.getElementById('btn-speech');
       speechBtn.disabled = state.speechUsedThisPeriod || state.pendingBlockadeDecision;
-      speechBtn.textContent = state.speechUsedThisPeriod ? '今期発言済' : '首相の発言（1期1回）';
+      speechBtn.querySelector('.action-btn-label').textContent =
+        state.speechUsedThisPeriod ? '今期発言済' : '首相の発言（1期1回）';
 
       const threatBtn = document.getElementById('btn-threat');
       threatBtn.disabled = state.threatUsedThisPeriod || state.pendingBlockadeDecision;
-      threatBtn.textContent = state.threatUsedThisPeriod ? '今期対応済' : 'いかく／かみつく（1期1回）';
+      threatBtn.querySelector('.action-btn-label').textContent =
+        state.threatUsedThisPeriod ? '今期対応済' : 'いかく／かみつく（1期1回）';
 
       renderChart();
     }
@@ -2412,6 +2612,13 @@
               <div class="glossary-def">${g.def}</div>
             </div>
           `).join('')}
+          <h4 class="glossary-category">ゲーム内用語</h4>
+          ${GAME_GLOSSARY_TERMS.map(g => `
+            <div class="glossary-item">
+              <div class="glossary-term">${g.term}</div>
+              <div class="glossary-def">${g.def}</div>
+            </div>
+          `).join('')}
         </div>
       `;
       document.getElementById('modal-backdrop').classList.remove('hidden');
@@ -2429,7 +2636,7 @@
       document.getElementById('title-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('game-screen').classList.remove('hidden');
-      addLog('アニマル総理政権が発足しました。2040年末までの安定した政権運営を目指します。', '');
+      addLog('アニマル総理政権が発足しました。2036年末までの安定した政権運営を目指します。', '');
       renderTurn();
     }
 
@@ -2446,6 +2653,9 @@
     document.getElementById('status-toggle-btn').addEventListener('click', () => {
       const col = document.getElementById('status-col');
       const collapsed = col.classList.toggle('collapsed');
+      document.querySelector('.toggle-arrow').src = collapsed
+        ? 'images/icon/arrow_circle_down.svg'
+        : 'images/icon/arrow_circle_up.svg';
       document.getElementById('status-toggle-btn').setAttribute('aria-expanded', String(!collapsed));
     });
   </script>
