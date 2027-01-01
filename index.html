@@ -68,8 +68,8 @@
       top: 0;
       z-index: 100;
       width: 100%;
-      background: #f0754a;
-      color: #fff;
+      background: #ffbcbc;
+      color: ##650000;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1125,7 +1125,7 @@
 <body>
   <!-- Sticky breaking news ticker -->
   <div id="breaking-news-bar" class="hidden" role="alert">
-    <span class="breaking-label">緊急速報</span>
+    <span class="breaking-label">NEWS！</span>
     <div class="breaking-track">
       <span id="breaking-news-text"></span>
     </div>
@@ -2087,7 +2087,7 @@
         if (state.resourceStatus === '安定') state.resourceStatus = 'やや逼迫';
         msg = `シバ火星首脳会談（「${choiceTitle}」）：会談後、火星ヒューマノイドがシバ国・ハム国周辺での軍事訓練を通告しました。`;
         type = 'bad';
-        showBreakingNews('【緊急速報】火星ヒューマノイドがシバ国・ハム国周辺で軍事訓練を開始しました。');
+        showBreakingNews('【NEWS！】火星ヒューマノイドがシバ国・ハム国周辺で軍事訓練を開始しました。');
         showPopup('軍事訓練の通告', '会談後の緊張により周辺で軍事訓練が実施されます。', 'bad');
       } else {
         state.alienDrillCooldown = 6;
@@ -2179,7 +2179,7 @@
         state.hamuRiskBonus += 0.008;
         state.fx = clamp(state.fx + 3, 80, 260);
         if (state.resourceStatus === '安定') state.resourceStatus = 'やや逼迫';
-        showBreakingNews('【緊急速報】火星ヒューマノイドがハム国周辺で軍事演習を実施。シーレーンの緊張が高まっています。');
+        showBreakingNews('【NEWS！】火星ヒューマノイドがハム国周辺で軍事演習を実施。シーレーンの緊張が高まっています。');
         showPopup('ハム国周辺での軍事演習', '火星ヒューマノイドによる演習を確認。為替が悪化し、メタン氷河の状況が「やや逼迫」しました。', 'bad');
         addLog('火星ヒューマノイドがハム国周辺で軍事演習を実施。（為替+3 / メタン氷河：やや逼迫）', 'bad');
       }
@@ -2206,7 +2206,7 @@
       }
 
       if (state.demoRisk >= 55 && Math.random() < 0.25) {
-        showBreakingNews('【緊急速報】各地で大規模なデモが発生しています。政権への不満が高まっています。');
+        showBreakingNews('【NEWS！】各地で大規模なデモが発生しています。政権への不満が高まっています。');
         addLog('大規模なデモが発生しました。', 'bad');
       }
 
@@ -2219,7 +2219,7 @@
         applyEffects({ fx: 7, demoRisk: 7, approval: -4, coalition: -4, hamuRiskBonus: 0.015 });
         if (state.resourceStatus === '安定') state.resourceStatus = 'やや逼迫';
         state.hamuDrillCount += 1;
-        showBreakingNews('【緊急速報】火星ヒューマノイドがシバ国の軍拡に反発し、周辺空域・海域で威嚇行動を行いました。');
+        showBreakingNews('【NEWS！】火星ヒューマノイドがシバ国の軍拡に反発し、周辺空域・海域で威嚇行動を行いました。');
         showPopup(
           '【重大警告】火星ヒューマノイドによる威嚇',
           '火星ヒューマノイド側が「シバ国の防衛力増強は地域の均衡を崩す」と強く反発し、軍艦や機体を接近させる威嚇行動が確認されました。',
@@ -2290,7 +2290,7 @@
         if (state.fxHighStreak >= 4) {
           applyApprovalDelta(-30, null, false);
           state.fxHighStreak = 0;
-          showBreakingNews('【緊急速報】長期の円安・物価高に対する不満が爆発し、内閣支持率が急落しました。');
+          showBreakingNews('【NEWS！】長期の円安・物価高に対する不満が爆発し、内閣支持率が急落しました。');
           showPopup('円安長期化ショック', '為替160円以上が4期連続で続き、支持率が -30% 大幅に低下しました。', 'bad');
           addLog('【円安長期化】160円以上の状態が4期連続で続き、物価高への不満から支持率が30%低下しました。', 'bad');
         } else if (state.fxHighStreak === 3) {
@@ -2365,7 +2365,7 @@
           state.hamuBlockaded = true;
           state.pendingBlockadeDecision = true;
           state.resourceStatus = '供給逼迫';
-          showBreakingNews('【緊急速報】火星ヒューマノイドがハム国周辺を海上封鎖。シーレーンが通行不能となりました。');
+          showBreakingNews('【NEWS！】火星ヒューマノイドがハム国周辺を海上封鎖。シーレーンが通行不能となりました。');
           addLog('【緊急事態】火星ヒューマノイドがハム国周辺を海上封鎖しました。通信が遮断され内部状況が把握できません。', 'bad');
         }
       }
