@@ -217,7 +217,7 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 6px 8px;
+      padding: 6px 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -254,13 +254,12 @@
     }
 
     .period-pill {
-      background: var(--accent-yellow-bg);
+      background: var(--accent-grey-soft);
       color: var(--text);
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border-yellow);
     }
 
     .header-actions {
@@ -273,10 +272,10 @@
     .action-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 3px;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 13px;
+      padding: 6px 8px;
       border-radius: 999px;
       border: 1px solid transparent;
       transition: transform 0.12s ease, opacity 0.15s ease;
@@ -301,12 +300,14 @@
       background: var(--accent-blue-bg);
       color: var(--accent-blue-text);
       border-color: #bae6fd;
+      box-shadow: 0 2px 0 #92bacf;
     }
 
     .btn-threat {
       background: var(--accent-red-soft);
       color: var(--accent-red-text);
       border-color: #fecaca;
+      box-shadow: 0 2px 0 #dbb1b1;
     }
 
     .btn-glossary {
@@ -327,7 +328,7 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 14px 14px 18px;
       box-shadow: var(--shadow);
     }
 
@@ -676,7 +677,7 @@
     .choices-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 14px;
     }
 
     .choices-grid.single-col {
@@ -685,10 +686,11 @@
 
     .choice-card {
       text-align: left;
-      background: var(--surface-soft);
+      background: #FFFEF5;
       border: 2px solid var(--border-yellow);
       border-radius: var(--radius);
       padding: 13px 14px;
+      box-shadow: 0 3px 0 #f6d55c;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -973,6 +975,13 @@
       margin-bottom: 10px;
     }
 
+    .result-title-icon {
+      display: block;
+      height: 72px;
+      width: auto;
+      margin: 0 auto 8px;
+    }
+
     .result-desc {
       font-size: 14px;
       color: var(--text-sub);
@@ -1147,7 +1156,7 @@
         </button>
         <button id="btn-threat" class="action-btn btn-threat" type="button">
           <img class="action-btn-icon" src="images/icon/bite.svg" alt="" aria-hidden="true" />
-          <span class="action-btn-label">いかく／かみつく（1期1回）</span>
+          <span class="action-btn-label">いかくする（1期1回）</span>
         </button>
         <button id="btn-glossary" class="action-btn btn-glossary" type="button">
           <img class="action-btn-icon" src="images/icon/book.svg" alt="" aria-hidden="true" />
@@ -1178,6 +1187,14 @@
             <span id="resource-pill" class="mini-pill resource">メタン氷河：安定</span>
           </div>
 
+          <div class="pledge-box">
+            <div class="pledge-title">
+              <span id="pledge-label">今年の公約</span>
+              <span id="pledge-status" class="pledge-badge">残り4期</span>
+            </div>
+            <div id="pledge-text">年末までに国債残高を1120兆円以下に抑える</div>
+          </div>
+          
           <div class="stats-grid">
             <div id="card-approval" class="stat-card">
               <div class="stat-top">
@@ -1261,13 +1278,7 @@
             </div>
           </div>
 
-          <div class="pledge-box">
-            <div class="pledge-title">
-              <span id="pledge-label">今年の公約</span>
-              <span id="pledge-status" class="pledge-badge">残り4期</span>
-            </div>
-            <div id="pledge-text">年末までに国債残高を1120兆円以下に抑える</div>
-          </div>
+
 
           <div id="delayed-box" class="delayed-box hidden">
             <strong>⏳ 効果発現待ちの政策</strong>
@@ -2361,7 +2372,15 @@
         badge.textContent = '通常エンディング';
       }
 
-      document.getElementById('result-title').textContent = title;
+      const resultTitle = document.getElementById('result-title');
+      resultTitle.textContent = title;
+      if (title.startsWith('内閣総辞職')) {
+        const icon = document.createElement('img');
+        icon.src = 'images/kaisan.gif';
+        icon.alt = '';
+        icon.className = 'result-title-icon';
+        resultTitle.prepend(icon);
+      }
       document.getElementById('result-desc').textContent = desc;
       document.getElementById('result-stats').innerHTML = `
         <div class="result-stat">到達期数<strong>第${state.period - 1}期</strong></div>
@@ -2462,7 +2481,7 @@
       const threatBtn = document.getElementById('btn-threat');
       threatBtn.disabled = state.threatUsedThisPeriod || state.pendingBlockadeDecision;
       threatBtn.querySelector('.action-btn-label').textContent =
-        state.threatUsedThisPeriod ? '今期対応済' : 'いかく／かみつく（1期1回）';
+        state.threatUsedThisPeriod ? '今期対応済' : 'いかくする（1期1回）';
 
       renderChart();
     }
@@ -2545,7 +2564,7 @@
 
     function openThreatModal() {
       if (state.threatUsedThisPeriod || state.pendingBlockadeDecision) return;
-      document.getElementById('modal-title').textContent = 'いかく／かみつく（強硬対応）';
+      document.getElementById('modal-title').textContent = 'いかくする（1期1回）';
       document.getElementById('modal-body').innerHTML = `
         <p class="modal-desc">1期に1回まで選択可能です。強硬な措置は周辺情勢の緊張を大きく高めます。</p>
         <div class="choices-grid single-col">
@@ -2573,7 +2592,7 @@
         state.hamuRiskBonus += 0.01;
         state.defense = clamp(state.defense + 2, 0, 100);
         state.demoRisk = clamp(state.demoRisk + 2, 0, 100);
-        addLog('【いかく／かみつく】外交ルートで厳重警告を実施。', 'bad');
+        addLog('【いかくする】外交ルートで厳重警告を実施。', 'bad');
         closeModal();
         updateSpaceSituationLabel();
         renderStatus();
@@ -2584,7 +2603,7 @@
         state.defense = clamp(state.defense + 5, 0, 100);
         state.coalition = clamp(state.coalition - 5, 0, 100);
         state.demoRisk = clamp(state.demoRisk + 5, 0, 100);
-        addLog('【いかく／かみつく】防衛出動の法解釈見直しを表明。', 'bad');
+        addLog('【いかくする】防衛出動の法解釈見直しを表明。', 'bad');
         closeModal();
         updateSpaceSituationLabel();
         renderStatus();
@@ -2595,7 +2614,7 @@
         state.defense = clamp(state.defense + 8, 0, 100);
         state.coalition = clamp(state.coalition - 10, 0, 100);
         state.demoRisk = clamp(state.demoRisk + 12, 0, 100);
-        addLog('【いかく／かみつく】先制的な無力化能力の行使を示唆。周辺情勢が緊迫しました。', 'bad');
+        addLog('【いかくする】先制的な無力化能力の行使を示唆。周辺情勢が緊迫しました。', 'bad');
         closeModal();
         updateSpaceSituationLabel();
         renderStatus();
@@ -2650,6 +2669,11 @@
     document.getElementById('popup-close').addEventListener('click', () => {
       document.getElementById('random-event-popup').classList.add('hidden');
     });
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      document.getElementById('status-col').classList.remove('collapsed');
+      document.getElementById('status-toggle-btn').setAttribute('aria-expanded', 'true');
+      document.querySelector('.toggle-arrow').src = 'images/icon/arrow_circle_up.svg';
+    }
     document.getElementById('status-toggle-btn').addEventListener('click', () => {
       const col = document.getElementById('status-col');
       const collapsed = col.classList.toggle('collapsed');
