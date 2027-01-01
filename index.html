@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>アニマル総理 2026〜2036</title>
+  <title>シバ犬内閣総理大臣</title>
   <style>
     :root {
       --bg: #fdfaf2;
@@ -164,6 +164,15 @@
       padding: 4px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
+    }
+
+    .title-image {
+      display: block;
+      width: 160px;
+      height: 120px;
+      max-width: 100%;
+      object-fit: contain;
+      margin: 0 auto 10px;
     }
 
     .title-card h1 {
@@ -1127,7 +1136,8 @@
   <section id="title-screen" class="screen">
     <div class="title-card">
       <div class="title-badge">政治シミュレーション 2026〜2036</div>
-      <h1>アニマル総理 2026〜2036</h1>
+      <img class="title-image" src="images/shiba-image.webp" alt="タイトル画像" />
+      <h1>シバ犬内閣総理大臣</h1>
       <p class="title-lead">
         地球から人類が去ったはるか先の未来。</br>動物たちが国家を築き、国際社会を形成していました。</br>アニマ西暦2026年、あなたはシバ国の第105代目の総理大臣となり、政権のかじ取りを行いましょう。
       </p>
@@ -1146,7 +1156,7 @@
     <header class="game-header">
       <div class="header-left">
         <img src="images/shibasori.gif" alt="柴犬総理アイコン" class="header-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" /><span class="header-icon-fallback" style="display:none;" aria-hidden="true">🐕</span>
-        <span class="header-title">アニマル総理</span>
+        <span class="header-title">シバ犬内閣総理大臣</span>
         <span id="period-display" class="period-pill">2026年 第1期（1〜3月）</span>
       </div>
       <div class="header-actions">
@@ -1386,8 +1396,6 @@
       { term: '連立政権', def: '複数の政党が協力して政権を運営すること。安定度が下がると法案が通りにくくなります。' },
       { term: '抑止力', def: '「攻撃すると大きな損害を受ける」と相手に思わせ、武力行使を思いとどまらせる力。' },
       { term: '経済安全保障', def: '資源や重要技術などを特定国に依存しすぎず、危機時にも社会や経済を守れるようにすること。' },
-      { term: 'メタン氷河', def: 'ペンギン国から輸入される主要な次世代エネルギー資源。供給が滞ると電気代や物価に影響します。' },
-      { term: '特殊マタタビ鉱石', def: 'ネコ国が産出する先端技術向けの希少鉱石。精密機器や防衛装備の製造に欠かせません。' },
       { term: 'サプライチェーン', def: '原材料の調達から製造、流通、販売までの一連の供給網。途切れると製品不足が起きます。' },
       { term: '固定費（財政の硬直性）', def: '社会保障費や国債の利払い費など、毎期自動的に発生して減らしにくい支出のこと。' },
       { term: '存立危機事態', def: '密接な関係にある他国への攻撃などによって、自国の存立が脅かされる明白な危険がある事態。' },
@@ -1395,10 +1403,11 @@
     ];
 
     const GAME_GLOSSARY_TERMS = [
+      { term: 'メタン氷河', def: 'この地球では石油がほとんど産出されず、メタンを含んだ氷河が重要なエネルギー資源となっている。価格の急騰がシバ国の経済や物価に影響を与える。' },
+      { term: '特殊マタタビ鉱石', def: 'ネコ国が産出する先端技術向けの希少鉱石。精密機器や防衛装備の製造に欠かせません。' },
       { term: 'ハム国', def: 'シバ国隣国の小国。国家承認は少ないが半導体・通信技術を持ち、周辺のシーレーン（海上交通路）を含め経済と安全保障の要所となっている。' },
       { term: 'オオカミ国', def: '過去に火星からの侵攻を受け、現在も紛争が長期化している国家。' },
       { term: 'トリ合衆国', def: 'シバ国の同盟国である大国。関税や軍事介入、防衛費増額の要求など、その動向が政権運営に大きく影響する。' },
-      { term: 'メタン氷河', def: 'この地球では石油がほとんど産出されず、メタンを含んだ氷河が重要なエネルギー資源となっている。価格の急騰がシバ国の経済や物価に影響を与える。' },
       { term: '火星ヒューマノイド', def: '火星から人類が消えた後に残った文明から発生した、独裁的なAI国家。地球の国際社会およびシバ国の外交・安全保障における最大の懸念相手。' }
     ];
 
@@ -2655,7 +2664,7 @@
       document.getElementById('title-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('game-screen').classList.remove('hidden');
-      addLog('アニマル総理政権が発足しました。2036年末までの安定した政権運営を目指します。', '');
+      addLog('シバ犬内閣が発足しました。2036年末までの安定した政権運営を目指します。', '');
       renderTurn();
     }
 
